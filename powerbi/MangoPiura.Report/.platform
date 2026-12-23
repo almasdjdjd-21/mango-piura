@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MangoPiura"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bc324204-c734-400d-9643-75f28d808dc3"
+  }
+}

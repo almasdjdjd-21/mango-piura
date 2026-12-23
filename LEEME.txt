@@ -1,0 +1,30 @@
+MANGO DE PIURA: PRODUCCIÓN Y COSECHA 2019-2023
+Proyecto 03 del portafolio - Emir Martinez Sanchez
+
+Pregunta: ¿Cuánto mango produce Piura, cómo se compara con otras regiones, en qué meses se cosecha
+y qué pasó con El Niño 2023?
+
+Fuente: MIDAGRI - SIEA, anuarios de producción agrícola 2019-2023 (cuadros de mango por región y mes).
+
+CARPETAS
+  data/raw         anuarios descargados (xlsx)
+  data/processed   mango.db (SQLite) y CSV para Excel y Power BI
+  sql              indicadores.sql (vistas y controles)
+  scripts          p01 descarga, p02 procesa, p03 Excel, p04 Power BI, recalcular.ps1
+  excel            Mango_Piura_Produccion_Cosecha.xlsx (8 hojas, con fórmulas y controles)
+  powerbi          MangoPiura.pbip (6 páginas)
+  docs             dashboard-powerbi.md (qué explicar en cada página)
+
+PARA ACTUALIZAR TODO
+  python scripts/p01_descargar.py
+  python scripts/p02_procesar.py
+  python scripts/p03_excel.py
+  powershell -File scripts/recalcular.ps1
+  python scripts/p04_powerbi.py      (luego en Power BI: Actualizar y Guardar)
+
+HALLAZGOS
+  - Piura aporta cerca del 70 % del mango del Perú.
+  - Diciembre y enero concentran el 74 % de la cosecha de Piura.
+  - El Niño 2023: la cosecha de oct-dic cayó 78 % frente a 2022.
+  - El precio en chacra de oct-dic subió de S/ 0,80 a S/ 4,23 por kg.
+  - El rendimiento bajó de 15,8 a 10,7 t por hectárea.

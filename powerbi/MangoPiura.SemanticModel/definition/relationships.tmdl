@@ -1,0 +1,20 @@
+relationship r0
+	fromColumn: mensual.region
+	toColumn: regiones.region
+
+relationship r1
+	fromColumn: mensual.anio
+	toColumn: anios.anio
+
+relationship r2
+	fromColumn: mensual.mes_num
+	toColumn: meses.mes_num
+
+relationship r3
+	fromColumn: anual.region
+	toColumn: regiones.region
+
+relationship r4
+	fromColumn: anual.anio
+	toColumn: anios.anio
+

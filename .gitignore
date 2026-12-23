@@ -1,0 +1,11 @@
+# Datos originales: los scripts p01 los vuelven a descargar desde la fuente oficial
+data/raw/
+# Copias de seguridad y archivos de trabajo
+respaldos/
+video/
+__pycache__/
+*.pyc
+~$*
+# Power BI: caché y ajustes locales
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

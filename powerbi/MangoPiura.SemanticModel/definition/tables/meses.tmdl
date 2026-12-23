@@ -1,0 +1,36 @@
+table meses
+	lineageTag: b5373fa9-b225-46f8-aff0-acff40b6481b
+
+	column mes_num
+		dataType: int64
+		formatString: 0
+		lineageTag: cf05dead-25de-4631-902b-ce91f8d43663
+		summarizeBy: none
+		sourceColumn: mes_num
+
+	column mes
+		dataType: string
+		lineageTag: 1d490d64-96ba-4484-97a1-d5d0cb0b7dc0
+		summarizeBy: none
+		sourceColumn: mes
+		sortByColumn: mes_num
+
+	column mes_corto
+		dataType: string
+		lineageTag: 52843230-565a-4249-b8cd-8ef35c8618e4
+		summarizeBy: none
+		sourceColumn: mes_corto
+		sortByColumn: mes_num
+
+	partition meses = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "meses.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"mes_num", "mes", "mes_corto"}),
+				    Vacios = Table.TransformColumns(Columnas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"mes_num", Int64.Type}, {"mes", type text}, {"mes_corto", type text}}, "en-US")
+				in
+				    Tipos
+

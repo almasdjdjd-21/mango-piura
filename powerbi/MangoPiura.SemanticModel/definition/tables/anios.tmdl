@@ -1,0 +1,28 @@
+table anios
+	lineageTag: 6040dfe5-e312-4ea2-bf52-8065aece7e92
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 9689b755-20c5-4ff5-908a-814640a1c36b
+		summarizeBy: none
+		sourceColumn: anio
+
+	column condicion
+		dataType: string
+		lineageTag: dff0556e-c3b6-434d-b44c-c4f0f679b684
+		summarizeBy: none
+		sourceColumn: condicion
+
+	partition anios = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "anios.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"anio", "condicion"}),
+				    Vacios = Table.TransformColumns(Columnas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"anio", Int64.Type}, {"condicion", type text}}, "en-US")
+				in
+				    Tipos
+

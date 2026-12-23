@@ -1,0 +1,95 @@
+table Medidas
+	lineageTag: 57ef0ddf-6c56-4c79-a41e-6eac997a3ec2
+
+	measure 'Producción (t)' = SUM(mensual[toneladas])
+		formatString: #,0
+		lineageTag: 27ecca79-d8f0-443e-bf4d-7ccf7b2760e1
+
+	measure 'Producción Perú (t)' = CALCULATE([Producción (t)], ALL(regiones))
+		formatString: #,0
+		lineageTag: e80b041b-7997-49fa-9acc-557b18ea294d
+
+	measure '% del Perú' = DIVIDE([Producción (t)], [Producción Perú (t)])
+		formatString: 0%
+		lineageTag: 98f29f5a-f6a6-41de-8f64-aec385d981a4
+
+	measure 'Hectáreas cosechadas' = SUM(anual[superficie_ha])
+		formatString: #,0
+		lineageTag: 44758478-0e47-4081-b086-3712cb218e63
+
+	measure 'Rendimiento (t/ha)' = DIVIDE(SUM(anual[produccion_t]), [Hectáreas cosechadas])
+		formatString: #,0.0
+		lineageTag: 3cd8cdd0-dcab-426b-9fc1-fc8b94186cdf
+
+	measure 'Precio en chacra (S/ kg)' = DIVIDE(SUM(mensual[valor_chacra_soles]), CALCULATE(SUM(mensual[toneladas]), mensual[precio_kg] > 0)) / 1000
+		formatString: 0.00
+		lineageTag: 6b92858a-a192-43f4-8751-7818e1f70bf8
+
+	measure 'Producción dic-ene (t)' = CALCULATE([Producción (t)], meses[mes_num] IN {12, 1})
+		formatString: #,0
+		lineageTag: 4713e12e-6696-468c-8ed9-5fb3d0ed6a20
+
+	measure '% en dic-ene' = DIVIDE([Producción dic-ene (t)], [Producción (t)])
+		formatString: 0%
+		lineageTag: 101be987-33a5-4db7-b368-a6a497c0cfcd
+
+	measure 'Producción oct-dic (t)' = CALCULATE([Producción (t)], meses[mes_num] >= 10)
+		formatString: #,0
+		lineageTag: a51f7d51-67ff-4502-9c41-bf5b8b45912f
+
+	measure 'Precio oct-dic (S/ kg)' = CALCULATE([Precio en chacra (S/ kg)], meses[mes_num] >= 10)
+		formatString: 0.00
+		lineageTag: 41c10871-b264-4296-bc3b-7aaa7dd72208
+
+	measure 'Índice estacional' = DIVIDE([Producción (t)], CALCULATE([Producción (t)], ALL(meses))) * 12
+		formatString: 0.00
+		lineageTag: 7ef205ef-20b6-483b-80fb-6b8ce63a15ad
+
+	measure 'Mes pico' = VAR t = ADDCOLUMNS(VALUES(meses[mes]), "p", [Producción (t)]) RETURN MAXX(TOPN(1, t, [p], DESC), meses[mes])
+		lineageTag: 5915e5f6-9a92-4456-a0db-2d34b493b0db
+
+	measure 'Var. oct-dic 2023 vs 2022' = DIVIDE(CALCULATE([Producción oct-dic (t)], anios[anio] = 2023), CALCULATE([Producción oct-dic (t)], anios[anio] = 2022)) - 1
+		formatString: +0%;-0%
+		lineageTag: d67b2caf-b191-4410-85ac-0a3c36952d1c
+
+	measure 'Precio oct-dic 2023' = CALCULATE([Precio oct-dic (S/ kg)], anios[anio] = 2023)
+		formatString: 0.00
+		lineageTag: ab68baa2-065a-41d1-942b-4e224fe0cf77
+
+	measure 'Precio oct-dic 2022' = CALCULATE([Precio oct-dic (S/ kg)], anios[anio] = 2022)
+		formatString: 0.00
+		lineageTag: 35e698ca-4d71-4037-babc-a0645d238652
+
+	measure 'Var. producción 2023 vs 2022' = DIVIDE(CALCULATE([Producción (t)], anios[anio] = 2023), CALCULATE([Producción (t)], anios[anio] = 2022)) - 1
+		formatString: +0%;-0%
+		lineageTag: 270a6fb9-ec41-4de9-99fe-1620edfc38c0
+
+	measure 'Rendimiento 2023 (t/ha)' = CALCULATE([Rendimiento (t/ha)], anios[anio] = 2023)
+		formatString: #,0.0
+		lineageTag: 34c250bd-318c-49a3-868c-9de66f5a948e
+
+	measure 'Rendimiento 2022 (t/ha)' = CALCULATE([Rendimiento (t/ha)], anios[anio] = 2022)
+		formatString: #,0.0
+		lineageTag: 1dfc6c10-d64b-40c4-b9b7-d3a43ab90ab7
+
+	measure 'Regiones productoras' = CALCULATE(DISTINCTCOUNT(mensual[region]), mensual[toneladas] > 0)
+		formatString: #,0
+		lineageTag: 2ffb642e-021d-4c07-b26f-709a1d1d7e08
+
+	measure 'Mangos oct-dic' = VAR t = [Producción oct-dic (t)] RETURN IF(t > 0, REPT(UNICHAR(129389), MAX(1, ROUND(t / 20000, 0))))
+		lineageTag: fc803133-f0cf-4a60-a4a9-2683308268d1
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: 062e38f4-6f77-4b3e-b406-899cd42460f9
+		sourceColumn: Columna
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Fuente = #table(type table [Columna = text], {})
+				in
+				    Fuente
+

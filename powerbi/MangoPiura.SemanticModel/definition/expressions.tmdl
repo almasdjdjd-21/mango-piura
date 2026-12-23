@@ -1,0 +1,5 @@
+expression CarpetaDatos = "C:\Users\51968\OneDrive\Documentos\Mango de Piura\data\processed\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 0477823e-3a22-4d61-baac-8caa4e6f7656
+
+	annotation PBI_ResultType = Text
+

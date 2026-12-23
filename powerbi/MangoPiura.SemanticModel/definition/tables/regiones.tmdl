@@ -1,0 +1,36 @@
+table regiones
+	lineageTag: 9a9503a2-154d-44db-840e-ac96b57961be
+
+	column region
+		dataType: string
+		lineageTag: f7f375a2-184a-4f05-a3d8-97cb9e6bcd53
+		summarizeBy: none
+		sourceColumn: region
+		sortByColumn: orden
+
+	column orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29f0aab7-8048-4449-ac47-14fbc0dd74cc
+		summarizeBy: none
+		sourceColumn: orden
+
+	column grupo
+		dataType: string
+		lineageTag: 97be1e84-1186-447b-9e0e-673b840af8ba
+		summarizeBy: none
+		sourceColumn: grupo
+
+	partition regiones = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "regiones.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"region", "orden", "grupo"}),
+				    Vacios = Table.TransformColumns(Columnas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"region", type text}, {"orden", Int64.Type}, {"grupo", type text}}, "en-US")
+				in
+				    Tipos
+

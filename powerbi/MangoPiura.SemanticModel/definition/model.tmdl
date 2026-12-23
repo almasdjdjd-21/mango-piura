@@ -1,0 +1,23 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["CarpetaDatos", "mensual", "anual", "regiones", "anios", "meses", "Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table mensual
+ref table anual
+ref table regiones
+ref table anios
+ref table meses
+ref table Medidas
+
+ref cultureInfo es-ES
+

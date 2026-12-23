@@ -1,0 +1,221 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "e454d953f46b5995a1d0",
+  "position": {
+    "x": 240,
+    "y": 240,
+    "z": 14200,
+    "height": 430,
+    "width": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Piura es el corazón del mango peruano: produjo entre 281 mil y 356 mil toneladas al año y aportó cerca del 70 % del mango del Perú en 2019-2023.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2C2E2A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2C2E2A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. La cosecha es muy estacional: diciembre y enero concentran el 74 % de todo lo cosechado en 5 años. De junio a agosto casi no hay mango.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2C2E2A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2C2E2A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. El Niño costero 2023 golpeó el inicio de la campaña: de octubre a diciembre de 2023 se cosecharon 36 mil toneladas, 78 % menos que en 2022. El rendimiento bajó de 15.8 a 10.7 t por hectárea.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2C2E2A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2C2E2A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4. Cuando falta mango, el precio en chacra sube: en oct-dic 2023 el productor recibió S/ 4.23 por kg, más de cinco veces lo de 2022 (S/ 0.80). Menos volumen no significó necesariamente menos ingreso por kilo.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2C2E2A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2C2E2A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Para una empresa agroexportadora: planificar compras, personal, transporte y caja en función de 2 meses pico, y tener un plan de contingencia climática (El Niño) que proteja la oferta y los contratos.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2C2E2A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

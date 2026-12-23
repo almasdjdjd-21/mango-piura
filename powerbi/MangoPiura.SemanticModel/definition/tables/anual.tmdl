@@ -1,0 +1,63 @@
+table anual
+	lineageTag: 4c45e986-55ab-4eca-b386-a7136ad73deb
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 44493874-5b15-4646-9e72-b6e69b585328
+		summarizeBy: none
+		sourceColumn: anio
+
+	column region
+		dataType: string
+		lineageTag: 1af439b7-9ae4-44d4-9617-ccf9d3c3e586
+		summarizeBy: none
+		sourceColumn: region
+
+	column produccion_t
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 64701fbc-220b-44f5-9dde-28ed6b052c06
+		summarizeBy: none
+		sourceColumn: produccion_t
+
+	column superficie_ha
+		dataType: double
+		formatString: #,0.0
+		lineageTag: c29088ef-5138-4fca-9606-00ca43d7b81c
+		summarizeBy: none
+		sourceColumn: superficie_ha
+
+	column rendimiento_t_ha
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6fb9d0c0-6342-4846-9157-4e8c03111b21
+		summarizeBy: none
+		sourceColumn: rendimiento_t_ha
+
+	column precio_kg
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 508757fc-829a-4f44-95c6-09af3ea79ea3
+		summarizeBy: none
+		sourceColumn: precio_kg
+
+	column participacion
+		dataType: double
+		formatString: #,0.0
+		lineageTag: cd6dbafa-34e4-4b73-b39e-9116862cca2d
+		summarizeBy: none
+		sourceColumn: participacion
+
+	partition anual = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "anual.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"anio", "region", "produccion_t", "superficie_ha", "rendimiento_t_ha", "precio_kg", "participacion"}),
+				    Vacios = Table.TransformColumns(Columnas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"anio", Int64.Type}, {"region", type text}, {"produccion_t", type number}, {"superficie_ha", type number}, {"rendimiento_t_ha", type number}, {"precio_kg", type number}, {"participacion", type number}}, "en-US")
+				in
+				    Tipos
+

@@ -1,0 +1,83 @@
+table mensual
+	lineageTag: 8d75782c-ffe3-4234-a80f-cec9685da97d
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: e352d362-433b-46ae-896c-3ad2258d6b4c
+		summarizeBy: none
+		sourceColumn: anio
+
+	column mes_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 1473eacc-7398-459f-8294-0b9640ab96dc
+		summarizeBy: none
+		sourceColumn: mes_num
+
+	column mes
+		dataType: string
+		lineageTag: 5bbe8078-e400-4f53-93b9-9fffcd60a0b5
+		summarizeBy: none
+		sourceColumn: mes
+
+	column mes_corto
+		dataType: string
+		lineageTag: 35cae95c-ba38-4e9d-8ff7-563f8e334b0c
+		summarizeBy: none
+		sourceColumn: mes_corto
+
+	column fecha
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 411d3320-ac5b-440f-a05d-558d41d41d78
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column campana
+		dataType: string
+		lineageTag: dfb3ad91-e164-4171-8b57-1cb9860f305f
+		summarizeBy: none
+		sourceColumn: campana
+
+	column region
+		dataType: string
+		lineageTag: db5ca450-9a25-4a03-b56c-299ba3e0d716
+		summarizeBy: none
+		sourceColumn: region
+
+	column toneladas
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2977dcff-217a-45c6-be45-844468e9ea1b
+		summarizeBy: none
+		sourceColumn: toneladas
+
+	column precio_kg
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5ac82c9f-e301-46f4-9755-5eae17a9578d
+		summarizeBy: none
+		sourceColumn: precio_kg
+
+	column valor_chacra_soles
+		dataType: double
+		formatString: #,0.0
+		lineageTag: accb8306-3562-4272-9a77-4ff21cb861e3
+		summarizeBy: none
+		sourceColumn: valor_chacra_soles
+
+	partition mensual = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "mensual.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"anio", "mes_num", "mes", "mes_corto", "fecha", "campana", "region", "toneladas", "precio_kg", "valor_chacra_soles"}),
+				    Vacios = Table.TransformColumns(Columnas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"anio", Int64.Type}, {"mes_num", Int64.Type}, {"mes", type text}, {"mes_corto", type text}, {"fecha", type date}, {"campana", type text}, {"region", type text}, {"toneladas", type number}, {"precio_kg", type number}, {"valor_chacra_soles", type number}}, "en-US")
+				in
+				    Tipos
+
